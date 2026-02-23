@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formulario Marketing Ecos</title>
+    <link rel="icon" href="https://i.ibb.co/1tssM56M/logo.png" type="image/x-icon">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            /* Light defaults */
+            --text: #111;
+            --muted: rgba(0, 0, 0, .70);
+            --overlay: rgba(255, 255, 255, .75);
+
+            --header-bg: rgba(255, 255, 255, .92);
+            --footer-bg: rgba(255, 255, 255, .75);
+
+            --card-glass-a: rgba(255, 255, 255, .55);
+            --card-glass-b: rgba(255, 255, 255, .22);
+            --card-solid: rgba(255, 255, 255, .85);
+
+            --border: rgba(0, 0, 0, .10);
+
+            --btn-bg: #fff;
+            --btn-text: #111;
+            --btn-border: rgba(0, 0, 0, .18);
+            --btn-shadow: 0 14px 32px rgba(0, 0, 0, .12);
+            --btn-shadow-hover: 0 18px 42px rgba(0, 0, 0, .18);
+
+            --focus: rgba(255, 95, 162, .25);
+        }
+
+        /* Dark variables (toggle manual) */
+        body.dark {
+            --text: rgba(255, 255, 255, .92);
+            --muted: rgba(255, 255, 255, .72);
+            --overlay: rgba(10, 10, 10, .65);
+
+            --header-bg: rgba(245, 245, 245, .88);
+            --header-bg: rgba(245, 245, 245, .88);
+
+            --card-glass-a: rgba(30, 30, 30, .55);
+            --card-glass-b: rgba(20, 20, 20, .24);
+            --card-solid: rgba(18, 18, 18, .86);
+
+            --border: rgba(255, 255, 255, .12);
+
+            /* Botón sigue siendo blanco, como pediste */
+            --btn-bg: rgba(255, 255, 255, .92);
+            --btn-text: #111;
+            --btn-border: rgba(255, 255, 255, .22);
+            --btn-shadow: 0 16px 38px rgba(0, 0, 0, .42);
+            --btn-shadow-hover: 0 20px 46px rgba(0, 0, 0, .55);
+
+            --focus: rgba(255, 95, 162, .22);
+        }
+
+        /* ===== MOBILE-FIRST BASE ===== */
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url("https://www.unir.net/wp-content/uploads/2022/04/marketing360_portada_id1277658372.jpg");
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: var(--overlay);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 0;
+        }
+
+        header,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HEADER (blanquecino) ===== */
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 4px solid #000;
+            padding: 16px 0;
+            /* móvil */
+        }
+
+        .header-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            /* móvil */
+            flex-wrap: wrap;
+        }
+
+        .header-logos img {
+            height: 44px;
+            /* móvil */
+            object-fit: contain;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .25));
+            transition: transform .25s ease;
+        }
+
+        .header-logos img:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Toggle button */
+        .mode-toggle {
+            appearance: none;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, .92);
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .10);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mode-toggle:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, .14);
+            filter: brightness(.99);
+        }
+
+        body.dark .mode-toggle {
+            background: rgba(255, 255, 255, .90);
+        }
+
+        main {
+            flex: 1;
+            padding: 14px 0;
+        }
+
+        /* ===== CARDS ===== */
+        .liquid-glass {
+            background: linear-gradient(135deg, var(--card-glass-a), var(--card-glass-b));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 22px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 14px 55px rgba(0, 0, 0, .18);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .liquid-glass:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 70px rgba(0, 0, 0, .22);
+        }
+
+        .form-card {
+            background: var(--card-solid);
+            border-radius: 22px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 14px 55px rgba(0, 0, 0, .12);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .form-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 65px rgba(0, 0, 0, .16);
+        }
+
+        /* ===== TEXTOS ===== */
+        .kicker {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .02em;
+            font-size: .78rem;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .big-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            line-height: 1.15;
+        }
+
+        .lead-soft {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        /* ===== FORM ===== */
+        .form-label {
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .form-control,
+        .form-select {
+            font-size: 1rem;
+            padding: .9rem 1rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, .96);
+            color: #111;
+            transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+        }
+
+        .form-control:hover,
+        .form-select:hover {
+            transform: translateY(-1px);
+            border-color: rgba(255, 95, 162, .35);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: rgba(255, 95, 162, .55);
+            box-shadow: 0 0 0 .25rem var(--focus);
+            outline: none;
+            transform: none;
+        }
+
+        textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        /* Dark mode inputs keep readable */
+        body.dark .form-control,
+        body.dark .form-select {
+            background: rgba(255, 255, 255, .92);
+            color: #111;
+        }
+
+        /* ===== BUTTON (BLANCO) ===== */
+        .btn-hero {
+            border-radius: 18px;
+            padding: 1rem 1.1rem;
+            font-weight: 900;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1px solid var(--btn-border);
+            box-shadow: var(--btn-shadow);
+            transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--btn-shadow-hover);
+            filter: brightness(.98);
+        }
+
+        .btn-hero:active {
+            transform: translateY(0);
+            filter: brightness(.96);
+        }
+
+        footer {
+            background: var(--footer-bg);
+            border-top: 1px solid var(--border);
+            padding: 12px 0;
+        }
+
+        /* ===== DESKTOP ENHANCEMENTS ===== */
+        @media (min-width: 992px) {
+            header {
+                padding: 26px 0;
+            }
+
+            .header-logos {
+                gap: 24px;
+            }
+
+            .header-logos img {
+                height: 64px;
+            }
+
+            main {
+                padding: 24px 0;
+            }
+
+            .liquid-glass,
+            .form-card {
+                padding: 34px;
+                border-radius: 26px;
+            }
+
+            .big-title {
+                font-size: 2.1rem;
+            }
+
+            .lead-soft {
+                font-size: 1.05rem;
+            }
+
+            .form-label {
+                font-size: 1.05rem;
+            }
+
+            .form-control,
+            .form-select {
+                font-size: 1.05rem;
+                padding: .95rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER CON LOGOS + TOGGLE -->
+    <header>
+        <div class="container">
+            <div class="d-flex justify-content-center align-items-center">
+                <div class="header-logos">
+                    <a href="https://andaluciaformacion.net/" target="_blank">
+                        <img src="https://i.ibb.co/whrPTGPC/LOGO-ANFOR.png" alt="Logo Anfor">
+                    </a>
+                    <a href="https://coteme.net/" target="_blank">
+                        <img src="https://i.ibb.co/dwFPx3BT/Logo-COTEME.png" alt="Logo COTEME">
+                    </a>
+                    <a href="https://ceumark.es/" target="_blank">
+                        <img src="https://i.ibb.co/ZpPZSxmh/Whats-App-Image-2026-01-21-at-09-44-09-removebg-preview.png"
+                            alt="Logo CEUMARK">
+                    </a>
+                    <a href="https://www.formacionecos.es/" target="_blank">
+                        <img src="https://i.ibb.co/1tssM56M/logo.png" alt="Logo ECOS">
+                    </a>
+                    <a href="https://ivtformacion.net/" target="_blank">
+                        <img src="https://ivtformacion.net/wp-content/uploads/2025/10/25.png" alt="Logo IVT">
+                    </a>
+                    <a href="https://activityceuta.com/" target="_blank">
+                        <img src="https://activityceuta.com/wp-content/uploads/2025/12/26.png" alt="Logo Activity">
+                    </a>
+                    <a href="https://ceiafrica.com/" target="_blank">
+                        <img src="https://i.ibb.co/bgn93kb1/logocei-2-removebg-preview.png" alt="Logo CEI África">
+                    </a>
+                    <a href="https://ibb.co/mYFsfW7" target="_blank"><img
+                            src="https://i.ibb.co/D6gX02n/Whats-App-Image-2026-01-30-at-13-25-49.jpg"
+                            alt="Logo Almina Eventos"></a>
+                </div>
+
+                <!-- Toggle (a la derecha en desktop; debajo en móvil via wrap)-->
+                <div class="ms-2 ms-lg-4">
+                    <button class="mode-toggle" id="modeToggle" type="button" aria-label="Cambiar modo">
+                        🌙
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="container">
+        <div class="row g-3 g-lg-4 align-items-start my-3 my-lg-5">
+
+            <!-- COLUMNA IZQUIERDA (texto original) -->
+            <div class="col-12 col-lg-5">
+                <div class="liquid-glass">
+                    <div class="kicker">Instrucciones</div>
+                    <h2 class="big-title">Rellena los datos de la publicidad deseada</h2>
+
+                    <p class="lead-soft">
+                        Este formulario sirve para que podamos preparar la
+                        <strong>publicidad</strong>.
+
+                        Cuanta más información nos dejes, más clara y efectiva será la pieza final.
+                    </p>
+                    <p class="lead-soft"><strong>Lugar:</strong> ciudad o ámbito de la acción (Ej. Ceuta, Estepona,
+                        Melilla, Toda España).</p>
+
+                    <p class="lead-soft"><strong>Título:</strong> nombre del curso, evento o acción.</p>
+                    <p class="lead-soft"><strong>Modalidad:</strong> online, presencial o semi-presencial.</p>
+                    <p class="lead-soft"><strong>Horas: </strong> duración total.</p>
+                    <p class="lead-soft"><strong>Contactos:</strong> números de teléfono y correos de contacto.</p>
+                    <p class="lead-soft"><strong>Fecha:</strong> si no está cerrada, puedes dejarla en blanco.</p>
+
+                    <p class="lead-soft">
+                        <strong>Requisitos:</strong> información adicional si aplica <em>(opcional)</em>.
+                    </p>
+
+
+                    <p class="lead-soft mb-0">
+                        <strong>Otros comentarios:</strong> cualquier detalle adicional que consideres importante.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FORMULARIO (con placeholders originales) -->
+            <div class="col-12 col-lg-7">
+                <div class="form-card">
+                    <form id="contactForm">
+
+                        <div class="mb-3 mb-lg-4">
+                            <label class="form-label">Título</label>
+                            <input type="text" name="titulo" class="form-control"
+                                placeholder="Ej. Curso de Marketing Digital, Oferta de Empleo..." required>
+                        </div>
+
+                        <div class="mb-3 mb-lg-4">
+                            <label class="form-label">Modalidad</label>
+                            <select name="modalidad" class="form-select" required>
+                                <option value="">Selecciona una modalidad</option>
+                                <option value="Online">Online</option>
+                                <option value="Presencial">Presencial</option>
+                                <option value="Semi-presencial">Semi-presencial</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 mb-lg-4">
+                            <label class="form-label">Lugar</label>
+                            <input type="text" name="lugar" class="form-control"
+                                placeholder="Ej. Ceuta, Estepona, Melilla, Toda España" required>
+                        </div>
+
+                        <div class="mb-3 mb-lg-4">
+                            <label class="form-label">Horas<small>(opcional)</small></label>
+                            <input type="text" name="horas" class="form-control" placeholder="Ej. 40 horas">
+                        </div>
+
+                        <div class="mb-3 mb-lg-4">
+                            <label class="form-label">Logos</label>
+                            <input type="text" name="logos" class="form-control"
+                                placeholder="Ej. Ecos, Ecos + Entidades..." required>
+                        </div>
+
+                        <div class="mb-3 mb-lg-4">
+                            <label class="form-label">Contactos</label>
+                            <input type="text" name="contactos" class="form-control"
+                                placeholder="Nombre, teléfono o email" required>
+                        </div>
+
+                        <div class="mb-3 mb-lg-4">
+                            <label class="form-label">Fecha inicio <small>(opcional)</small></label>
+                            <input type="date" name="fecha_inicio" class="form-control">
+                        </div>
+
+                        <div class="mb-3 mb-lg-4">
+                            <label class="form-label">Requisitos <small>(opcional)</small></label>
+                            <textarea name="requisitos" class="form-control"
+                                placeholder="Ej. ESO, demandante de empleo…"></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Otros comentarios <small>(opcional)</small></label>
+                            <textarea name="comentarios" class="form-control"
+                                placeholder="Cualquier detalle adicional…"></textarea>
+                        </div>
+
+                        <button class="btn btn-hero w-100" type="submit">
+                            Enviar solicitud
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center">
+        <small>&copy; 2026 - Marketing Ecos</small>
+    </footer>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+    <script>
+        (function () {
+            // OJO: si puedes, rota esta public key (la has expuesto antes)
+            emailjs.init("tc2TuX5AhZXV2YHdc");
+        })();
+
+        // ===== Toggle Dark Mode (manual) =====
+        const toggle = document.getElementById("modeToggle");
+        const body = document.body;
+
+        const savedMode = localStorage.getItem("theme_mode");
+        if (savedMode === "dark") {
+            body.classList.add("dark");
+            toggle.textContent = "☀️";
+        } else {
+            toggle.textContent = "🌙";
+        }
+
+        toggle.addEventListener("click", () => {
+            body.classList.toggle("dark");
+            const isDark = body.classList.contains("dark");
+            localStorage.setItem("theme_mode", isDark ? "dark" : "light");
+            toggle.textContent = isDark ? "☀️" : "🌙";
+        });
+
+        // ===== EmailJS =====
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            if (!this.checkValidity()) {
+                this.reportValidity();
+                return;
+            }
+
+            emailjs.sendForm("service_zxnb7a3", "template_nmfksmk", this)
+                .then(() => {
+                    alert("Formulario enviado correctamente ✅");
+                    this.reset();
+                })
+                .catch((err) => {
+                    console.error("EmailJS error:", err);
+                    alert("Error al enviar ❌");
+                });
+        });
+    </script>
+
+</body>
+
+</html>
